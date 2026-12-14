@@ -77,6 +77,34 @@ export function Shell({
       </header>
       {error && <p role="alert">{error}</p>}
       <main id="conteudo">{children}</main>
+      <footer className="credits">
+        <span>
+          LogicQuest · Fundado por <strong>Matheus Eduardo</strong>
+        </span>
+        <div>
+          <a
+            href="https://github.com/MatheusEduardo021"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.instagram.com/maatheuss._/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://github.com/MatheusEduardo021/logicquest"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Código-fonte
+          </a>
+        </div>
+      </footer>
     </div>
   )
 }

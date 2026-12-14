@@ -1,3 +1,30 @@
+.journey.world {
+  padding-bottom: 0;
+}
+.credits,
+.credits > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+.credits {
+  margin-top: 5rem;
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 1rem;
+  color: var(--muted);
+  font: 0.875rem monospace;
+  text-align: center;
+}
+.credits strong {
+  color: var(--ink);
+  white-space: nowrap;
+}
+.credits a {
+  color: var(--accent);
+  text-underline-offset: 0.25em;
+}
 .journey {
   --mint: #98d9c0;
   --edge: #314450;
