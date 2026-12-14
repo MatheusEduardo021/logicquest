@@ -1,0 +1,115 @@
+.lesson {
+  padding-top: 2rem;
+}
+.lesson .page-title {
+  padding-top: 1.5rem;
+}
+.lesson .page-title h1 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+}
+.lesson-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+.lesson .tile {
+  padding: clamp(1rem, 3vw, 2rem);
+  gap: 1rem;
+}
+.lesson .tile h2,
+.lesson legend {
+  font-weight: 700;
+  font-size: 1.22rem;
+  line-height: 1.35;
+}
+.lesson h3,
+.lesson .back,
+.lesson .hint {
+  color: var(--mint);
+  font: bold 0.94rem monospace;
+}
+.lesson .hint {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.lesson fieldset,
+.lesson form {
+  width: 100%;
+  min-width: 0;
+}
+.lesson pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  padding: 1rem;
+  border-left: 3px solid var(--mint);
+  line-height: 1.8;
+  font-size: 0.95rem;
+  margin: 1rem 0;
+}
+.lesson mark {
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.1rem 0.25rem;
+}
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+.answers label {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.answers label:has(:checked) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.answers input {
+  accent-color: var(--accent);
+}
+.prediction {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+.prediction input {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 0.65rem 0.8rem;
+  font: 1rem monospace;
+  color: var(--ink);
+  min-width: 0;
+  width: 100%;
+}
+.prediction [aria-invalid='true'] {
+  border-color: var(--accent);
+}
+.lesson [role='status']:empty {
+  display: none;
+}
+.lesson [role='status'] h2 {
+  color: var(--mint);
+}
+.lesson .retry,
+.lesson .clue {
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--accent);
+  margin-bottom: 0.5rem;
+}
+.nodes .primary {
+  margin-top: 1rem;
+}
+@media (max-width: 760px) {
+  .lesson-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

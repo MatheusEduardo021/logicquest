@@ -1,0 +1,144 @@
+.source-editor[data-offline='true']::before {
+  content: 'Realce indisponível. Recarregue a página para tentar novamente.';
+  color: var(--accent);
+}
+.programming .runtime {
+  font: 0.85rem monospace;
+  color: var(--mint);
+}
+.lesson [hidden] {
+  display: none;
+}
+.mode-switch,
+.editor-actions,
+.editor-bar,
+.editor-bar > div {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mode-switch {
+  margin-bottom: 1.2rem;
+}
+.mode-switch button {
+  border: 1px solid var(--line);
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  font: bold 0.94rem monospace;
+}
+.mode-switch button[aria-pressed='true'] {
+  background: var(--mint);
+  color: var(--bg);
+  border-color: var(--mint);
+}
+.lesson-grid[data-editor='true'] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+.program-host,
+.programming {
+  min-width: 0;
+  width: 100%;
+}
+.lesson .programming {
+  align-items: stretch;
+  gap: 0.88rem;
+  padding: clamp(0.9rem, 2vw, 1.5rem);
+}
+.editor-bar {
+  justify-content: space-between;
+}
+.programming .hint {
+  padding: 0.45rem 0.7rem;
+}
+.programming .hint:hover:not(:disabled),
+.mode-switch button:hover {
+  border-color: var(--mint);
+}
+.programming button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.spec,
+.consent,
+.console {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.spec strong,
+.editor-bar label,
+.console strong {
+  color: var(--mint);
+}
+.source-editor,
+.programming #stdin,
+.console {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  min-width: 0;
+}
+.source-editor .cm-editor {
+  font-size: 0.94rem;
+}
+.source-editor .cm-scroller {
+  min-height: 13rem;
+  max-height: 29rem;
+  line-height: 1.6;
+  font-family: Consolas, monospace;
+}
+.source-editor .cm-editor.cm-focused {
+  outline: 2px solid var(--mint);
+}
+.source-editor .cm-content {
+  padding: 0.8rem 0;
+}
+.programming #stdin {
+  padding: 0.6rem 0.8rem;
+  font-family: monospace;
+  width: 100%;
+}
+.consent {
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+  cursor: pointer;
+}
+.consent input {
+  accent-color: var(--mint);
+}
+.editor-actions .hint {
+  padding: 0.8rem 1.25rem;
+}
+.console {
+  padding: 1rem;
+}
+.console pre {
+  margin: 0.45rem 0;
+  background: var(--panel);
+  padding: 0.6rem;
+  max-height: 13rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.console code {
+  white-space: pre-wrap;
+}
+.console .diagnostic,
+.test-result[data-ok='false'] > strong:first-child {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.test-result {
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+}
+.console .primary {
+  margin: 1rem 0;
+}
+@media (max-width: 850px) {
+  .lesson-grid[data-editor='true'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+.local
+src/generated
+dist
+.output
+.tanstack
+src/routeTree.gen.ts
+pnpm-lock.yaml
+

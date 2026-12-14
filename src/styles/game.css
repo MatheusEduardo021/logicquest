@@ -1,0 +1,194 @@
+.journey progress {
+  appearance: none;
+  background: var(--edge);
+  border: 0;
+  --fill: var(--mint);
+}
+.journey progress::-webkit-progress-bar {
+  background: var(--edge);
+}
+.journey progress::-webkit-progress-value {
+  background: var(--fill);
+}
+.journey progress::-moz-progress-bar {
+  background: var(--fill);
+}
+.badges [data-earned='true'] progress {
+  --fill: var(--accent);
+}
+.player-title,
+.history strong,
+.reward-notice strong,
+.reward-notice a,
+.pages a,
+.leaderboard small,
+.track-stats small,
+.back {
+  color: var(--mint);
+}
+.player-title {
+  font: bold 1rem monospace;
+  display: block;
+  margin: 0.35rem 0;
+}
+.track-stats,
+.badge-progress {
+  width: 100%;
+}
+.reward-notice {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.8rem 0;
+  padding: 1rem;
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+}
+.reward-notice strong,
+.reward-notice a {
+  color: var(--accent);
+}
+.reward-notice ul {
+  font-size: 0.95rem;
+}
+.collection-progress {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+  font: bold 1rem monospace;
+}
+.collection-progress progress {
+  max-width: 24rem;
+}
+.badges,
+.history {
+  display: grid;
+  gap: 1rem;
+}
+.badges {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+}
+.badges .tile {
+  min-height: 13rem;
+}
+.badges header,
+.standing,
+.history header,
+.pages {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.badges header span,
+.badge-progress small {
+  font: 0.84rem monospace;
+}
+.badges [data-earned='true'] {
+  border-color: var(--accent);
+}
+.badges [data-earned='true'] progress {
+  accent-color: var(--accent);
+}
+.badges [data-earned='true'] header span,
+.badges [data-earned='true'] .badge,
+.leaderboard .podium,
+.leaderboard tr[data-mine='true'] th span {
+  color: var(--accent);
+}
+.badge {
+  width: 3.6rem;
+  height: 3.6rem;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+.badges [data-earned='false'] .badge {
+  opacity: 0.55;
+}
+.badge-progress {
+  margin-top: auto;
+}
+.xp-guide,
+.board-note,
+.history,
+.pages {
+  margin: 1.6rem 0;
+}
+.xp-guide {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+}
+.xp-guide summary {
+  cursor: pointer;
+  color: var(--mint);
+  font-weight: bold;
+}
+.xp-guide p {
+  margin-top: 0.75rem;
+  line-height: 1.65;
+}
+.standing h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.place {
+  font: bold 2rem monospace;
+  color: var(--accent);
+}
+.leaderboard {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.leaderboard td,
+.leaderboard th {
+  text-align: left;
+  padding: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.leaderboard thead {
+  font: bold 0.95rem monospace;
+  background: var(--panel);
+}
+.leaderboard tbody th {
+  overflow-wrap: anywhere;
+}
+.leaderboard small {
+  display: block;
+  font-weight: 400;
+}
+.leaderboard td:nth-last-child(-n + 2),
+.leaderboard th:nth-last-child(-n + 2) {
+  text-align: right;
+}
+.leaderboard tr[data-mine='true'] {
+  background: var(--panel);
+  box-shadow: inset 4px 0 var(--mint);
+}
+.leaderboard td:last-child,
+.leaderboard .podium {
+  font-weight: 700;
+}
+.history header,
+.pages {
+  width: 100%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font: 0.93rem monospace;
+}
+@media (max-width: 560px) {
+  .leaderboard td,
+  .leaderboard th {
+    padding: 0.75rem 0.35rem;
+    font-size: 0.85rem;
+  }
+  .leaderboard tbody th {
+    max-width: 35vw;
+  }
+  .mode-switch {
+    gap: 0.4rem;
+  }
+  .mode-switch button {
+    padding: 0.6rem;
+  }
+}

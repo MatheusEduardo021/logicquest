@@ -1,0 +1,10 @@
+node_modules/
+.local/
+src/generated/prisma/
+dist/
+.output/
+.tanstack/
+.env
+.env.*
+!.env.example
+

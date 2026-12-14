@@ -1,0 +1,7 @@
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+  '@embedded-postgres/windows-x64': true
+  esbuild: true
+overrides:
+  'effect@>=3.0.0 <3.22.1': 3.22.1

@@ -1,0 +1,236 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  name          String                 @default("")
+  emailVerified Boolean                @default(false)
+  image         String?
+  sessions      Session[]
+  accounts      Account[]
+  id            String                 @id @default(uuid()) @db.Uuid
+  email         String                 @unique
+  createdAt     DateTime               @default(now())
+  updatedAt     DateTime               @updatedAt
+  profile       PlayerProfile?
+  tracks        UserLanguageProgress[]
+  awards        UserAchievement[]
+  xp            ExperienceHistory[]
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Account {
+  id                    String    @id @default(uuid()) @db.Uuid
+  userId                String    @db.Uuid
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountId             String
+  providerId            String
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(uuid()) @db.Uuid
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@index([expiresAt])
+}
+
+model RateLimit {
+  id          String @id @default(uuid()) @db.Uuid
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}
+
+model PlayerProfile {
+  executionWindow    DateTime?
+  executionCount     Int                  @default(0)
+  userId             String               @id @db.Uuid
+  user               User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName        String
+  selectedLanguageId String?
+  selectedLanguage   ProgrammingLanguage? @relation(fields: [selectedLanguageId], references: [id])
+  preferences        Json                 @default("{}")
+  updatedAt          DateTime             @updatedAt
+}
+
+model ProgrammingLanguage {
+  description String                 @default("")
+  id          String                 @id
+  name        String                 @unique
+  profiles    PlayerProfile[]
+  tracks      UserLanguageProgress[]
+  challenges  Challenge[]
+}
+
+model Difficulty {
+  id       Int       @id
+  name     String    @unique
+  chapters Chapter[]
+}
+
+model Chapter {
+  id           String     @id
+  difficultyId Int
+  difficulty   Difficulty @relation(fields: [difficultyId], references: [id])
+  title        String
+  position     Int        @unique
+  levels       Level[]
+}
+
+model Level {
+  viewedBy   UserLanguageProgress[]
+  number     Int                    @id
+  chapterId  String
+  chapter    Chapter                @relation(fields: [chapterId], references: [id])
+  title      String
+  objective  String
+  challenges Challenge[]
+
+  @@index([chapterId])
+}
+
+model Challenge {
+  inputFormat  String?
+  languageId   String
+  levelNumber  Int
+  language     ProgrammingLanguage @relation(fields: [languageId], references: [id])
+  level        Level               @relation(fields: [levelNumber], references: [number])
+  prompt       String
+  theory       String
+  example      String
+  starterCode  String
+  missingToken String?
+  hints        String[]
+  xp           Int
+  cases        TestCase[]
+  progress     UserProgress[]
+
+  @@id([languageId, levelNumber])
+}
+
+model TestCase {
+  stdin          String?
+  position       Int?
+  id             Int       @id @default(autoincrement())
+  languageId     String
+  levelNumber    Int
+  challenge      Challenge @relation(fields: [languageId, levelNumber], references: [languageId, levelNumber], onDelete: Cascade)
+  input          String
+  expectedOutput String
+  hidden         Boolean   @default(false)
+
+  @@unique([languageId, levelNumber, position])
+  @@index([languageId, levelNumber])
+}
+
+model UserLanguageProgress {
+  viewedLevelNumber Int?
+  viewedLevel       Level?              @relation(fields: [viewedLevelNumber], references: [number], onDelete: SetNull)
+  viewedAt          DateTime?
+  userId            String              @db.Uuid
+  languageId        String
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  language          ProgrammingLanguage @relation(fields: [languageId], references: [id])
+  startedAt         DateTime            @default(now())
+  levels            UserProgress[]
+
+  @@id([userId, languageId])
+}
+
+model UserProgress {
+  userId      String                @db.Uuid
+  languageId  String
+  levelNumber Int
+  track       UserLanguageProgress  @relation(fields: [userId, languageId], references: [userId, languageId], onDelete: Cascade)
+  challenge   Challenge             @relation(fields: [languageId, levelNumber], references: [languageId, levelNumber])
+  completedAt DateTime?
+  accessedAt  DateTime              @default(now())
+  submissions ChallengeSubmission[]
+
+  @@id([userId, languageId, levelNumber])
+}
+
+model ChallengeSubmission {
+  rewards     ExperienceHistory[]
+  id          String              @id @default(uuid()) @db.Uuid
+  userId      String              @db.Uuid
+  languageId  String
+  levelNumber Int
+  progress    UserProgress        @relation(fields: [userId, languageId, levelNumber], references: [userId, languageId, levelNumber], onDelete: Cascade)
+  code        String
+  passed      Boolean
+  score       Int
+  feedback    Json
+  createdAt   DateTime            @default(now())
+
+  @@index([userId, languageId, levelNumber, createdAt])
+  @@index([userId, createdAt])
+}
+
+model Achievement {
+  id          String            @id
+  name        String
+  description String
+  players     UserAchievement[]
+}
+
+model UserAchievement {
+  userId        String      @db.Uuid
+  achievementId String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement   Achievement @relation(fields: [achievementId], references: [id])
+  earnedAt      DateTime    @default(now())
+
+  @@id([userId, achievementId])
+}
+
+model ExperienceHistory {
+  submissionId String?              @db.Uuid
+  submission   ChallengeSubmission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
+  id           String               @id @default(uuid()) @db.Uuid
+  userId       String               @db.Uuid
+  user         User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eventKey     String
+  amount       Int
+  createdAt    DateTime             @default(now())
+
+  @@unique([userId, eventKey])
+  @@index([submissionId])
+  @@index([userId, createdAt])
+}
